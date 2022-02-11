@@ -5,6 +5,8 @@ import com.demo.shardingsphere.modules.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 
 /**
  * @author Administrator
@@ -16,13 +18,14 @@ public class UserServiceImpl implements UserService{
     private final UserRepository repository;
 
     @Override
-    public User getById(Long id) {
-        return repository.getById(id);
+    public Optional<User> getById(Long id) {
+        return repository.findById(id);
     }
 
     @Override
-    public User saveOrUpdate(User user) {
-        return repository.saveAndFlush(user);
+    public Optional<User> saveOrUpdate(User user) {
+        User result = repository.saveAndFlush(user);
+        return Optional.of(result);
     }
 
     @Override

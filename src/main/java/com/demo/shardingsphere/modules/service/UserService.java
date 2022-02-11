@@ -4,15 +4,16 @@ import com.demo.shardingsphere.modules.entity.User;
 import org.springframework.stereotype.Service;
 
 import java.math.BigInteger;
+import java.util.Optional;
 
 /**
  * @author Administrator
  */
 public interface UserService{
 
-    User getById(Long id);
+    Optional<User> getById(Long id);
 
-    User saveOrUpdate(User user);
+    Optional<User> saveOrUpdate(User user);
 
     boolean deleteById(Long id);
 
