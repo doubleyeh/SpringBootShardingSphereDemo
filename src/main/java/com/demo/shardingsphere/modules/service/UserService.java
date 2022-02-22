@@ -20,4 +20,6 @@ public interface UserService{
     boolean delete(User user);
 
     Long count();
+
+    void processMethod() throws InterruptedException;
 }
